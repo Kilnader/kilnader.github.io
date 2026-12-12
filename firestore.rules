@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn() && request.auth.token.email == 'e4462767@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /games/{gameId} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+
+    match /games/{gameId}/comments/{commentId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.author == (request.auth.token.name != null ? request.auth.token.name : request.auth.token.email)
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 1200
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if signedIn() &&
+        (resource.data.uid == request.auth.uid || admin());
+    }
+  }
+}
