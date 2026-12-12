@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kilnader Games | Indie games by Kilnader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kilnader Games: indie games that are unique, fun and sometimes weird. Play the latest games, experiments and crazy ideas by indie developer Kilnader on itch.io.">
+<meta name="theme-color" content="#0d0819">
+<link rel="canonical" href="https://kilnader.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kilnader Games">
+<meta property="og:title" content="Kilnader Games | Indie games">
+<meta property="og:description" content="Kilnader Games: indie games that are unique, fun and sometimes weird. Play the latest games, experiments and crazy ideas by indie developer Kilnader on itch.io.">
+<meta property="og:url" content="https://kilnader.github.io/">
+<meta property="og:image" content="https://kilnader.github.io/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kilnader Games | Indie games">
+<meta name="twitter:description" content="Kilnader Games: indie games that are unique, fun and sometimes weird. Play the latest games, experiments and crazy ideas by indie developer Kilnader on itch.io.">
+<meta name="twitter:image" content="https://kilnader.github.io/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Kilnader Games", "alternateName": "Kilnader", "url": "https://kilnader.github.io/", "inLanguage": ["en", "ar"]}, {"@type": "Person", "name": "Kilnader", "url": "https://kilnader.github.io/", "jobTitle": "Indie game developer", "sameAs": ["https://kilnader.itch.io", "https://www.youtube.com/@Kilnader"]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Figtree:wght@400;500;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--ink:#0d0819;--panel:#171030;--line:#352761;--violet:#a855f7;--pink:#ec4899;--cyan:#22d3ee;--bone:#f1ecff;--dim:#a99dc9;--disp:Unbounded,Cairo,Impact,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.75 Figtree,Cairo,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.spot{position:fixed;inset:0;pointer-events:none;background:radial-gradient(440px circle at var(--x,50%) var(--y,30%),rgba(168,85,247,.2),transparent 70%);z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
+.o1{width:420px;height:420px;background:var(--violet);top:-120px;inset-inline-start:-120px;animation:drift 18s ease-in-out infinite alternate}
+.o2{width:360px;height:360px;background:var(--pink);bottom:-140px;inset-inline-end:-100px;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(90px,60px) scale(1.2)}}
+nav,main,footer{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:22px 24px}
+nav b{font:900 17px var(--disp);letter-spacing:.04em}
+nav .l{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;color:var(--dim);font-weight:500}
+nav a:hover{color:var(--bone)}
+.lang{padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(168,85,247,.1);color:var(--bone);font:700 14px Figtree,Cairo,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.lang:hover{background:rgba(168,85,247,.28);border-color:var(--violet)}
+.hero{max-width:1100px;margin:0 auto;padding:9vh 24px 11vh;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.hero h1{margin:0;font:900 clamp(44px,9.5vw,112px)/1 var(--disp);letter-spacing:-.02em;animation:flicker 1.6s steps(1) 1 both}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--violet),var(--pink),var(--cyan),var(--violet));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes flicker{0%{opacity:0}8%{opacity:1}12%{opacity:.1}18%{opacity:1}30%{opacity:.3}34%{opacity:1}52%{opacity:.5}56%,100%{opacity:1}}
+.hero p{max-width:50ch;margin:26px 0 34px;font-size:20px;color:var(--dim);animation:up .9s ease .9s both}
+.hero .btns{animation:up .9s ease 1.15s both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--violet);transition:transform .15s,background .15s,box-shadow .2s;font-family:inherit;font-size:inherit;color:inherit;background:none;cursor:pointer}
+.btn.main{background:linear-gradient(135deg,var(--violet),var(--pink));border-color:transparent;color:#14092b}
+.btn.main:hover{box-shadow:0 10px 36px rgba(236,72,153,.45)}
+.btn:hover{transform:translateY(-3px)}
+.btn:not(.main):hover{background:rgba(168,85,247,.15)}
+.deco{position:relative;height:300px;animation:up 1s ease .6s both}
+.deco i{position:absolute;display:block}
+.ring{width:120px;height:120px;border:14px solid var(--violet);border-radius:50%;top:30px;inset-inline-start:10px;animation:bob 5s ease-in-out infinite}
+.sq{width:100px;height:100px;border:14px solid var(--pink);border-radius:16px;top:110px;inset-inline-end:20px;animation:bob 6s ease-in-out -2s infinite,spin 14s linear infinite}
+.tri{width:110px;height:100px;background:var(--cyan);clip-path:polygon(50% 0,100% 100%,0 100%);bottom:10px;inset-inline-start:70px;animation:bob 7s ease-in-out -4s infinite}
+.hp{height:14px;width:200px;top:0;inset-inline-end:0;border-radius:9px;background:var(--line);overflow:hidden}
+.hp::after{content:"";position:absolute;inset:0;background:var(--pink);border-radius:9px;animation:hp 6s ease-in-out infinite}
+@keyframes hp{0%,100%{transform:scaleX(1)}45%,60%{transform:scaleX(.25)}}
+.hp::after{transform-origin:left}
+@keyframes bob{50%{transform:translateY(-22px) rotate(8deg)}}
+@keyframes spin{to{rotate:360deg}}
+.mq{overflow:hidden;direction:ltr;border-block:1px solid var(--line);background:rgba(168,85,247,.07);position:relative;z-index:1}
+.mq div{display:flex;width:max-content;animation:mq 32s linear infinite}
+.mq span{white-space:nowrap;padding:14px 0;font:700 19px var(--disp);color:var(--dim)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1100px;margin:0 auto;padding:68px 24px}
+h2{margin:0 0 34px;font:700 clamp(26px,4vw,40px)/1.2 var(--disp);position:relative;padding-bottom:16px}
+h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--violet),var(--pink));transition:width .9s ease .2s}
+h2.in::after{width:140px}
+.js h2:not(.in)::after{width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.cw{position:relative}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.card{display:block;height:100%;text-decoration:none;background:linear-gradient(180deg,var(--panel),#120b27);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--violet);box-shadow:0 20px 50px rgba(168,85,247,.25)}
+.cover{height:190px;overflow:hidden;position:relative}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .cover img{transform:scale(1.08)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(23,16,48,.9))}
+.ph{height:100%;display:grid;place-items:center;font:900 76px var(--disp);color:rgba(255,255,255,.88)}
+.card .t{padding:18px 22px 24px}
+.card h3{margin:0 0 8px;font-size:21px;line-height:1.3}
+.card p{margin:0;color:var(--dim);font-size:15px;line-height:1.65;min-height:3.3em}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.tag{padding:3px 13px;border:1px solid var(--violet);border-radius:99px;font-size:13px;color:#d8b4fe;background:rgba(168,85,247,.12)}
+.plat{color:var(--dim);font-size:13px}
+.cta{display:block;margin-top:18px;padding:11px;border-radius:10px;background:rgba(168,85,247,.14);text-align:center;font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.card:hover .cta{background:var(--violet);color:#14092b}
+.del{display:none;position:absolute;top:12px;inset-inline-end:12px;z-index:2;padding:6px 12px;border-radius:8px;border:1px solid #fecaca;background:rgba(13,8,25,.88);color:#fecaca;font:600 13px Figtree,Cairo,sans-serif;cursor:pointer}
+.del.sure{background:#dc2626;color:#fff;border-color:#dc2626}
+.empty{text-align:center;padding:50px 20px;border:2px dashed var(--line);border-radius:18px;color:var(--dim);font-size:18px}
+.empty .btn{margin-top:18px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.about p{margin:0 0 16px;color:var(--dim);max-width:60ch}
+.facts{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--violet)}
+.facts li{padding:10px 0;padding-inline-start:22px;font-weight:700}
+.facts small{display:block;color:var(--dim);font-weight:400;font-size:15px}
+.contact{text-align:center;padding:80px 24px 100px}
+.contact h2{padding-bottom:0;margin-bottom:16px}
+.contact h2::after{display:none}
+.contact p{color:var(--dim);margin:0 auto 30px;max-width:46ch}
+.contact .btns{justify-content:center}
+footer{text-align:center;padding:26px 24px 44px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);max-width:1100px;margin:0 auto}
+@media(max-width:820px){.hero,.about{grid-template-columns:1fr}.deco{height:220px;max-width:340px}.ring{width:90px;height:90px}.sq{width:80px;height:80px;top:80px}.tri{width:90px;height:80px}.hp{width:150px}nav .l{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js h2::after{opacity:1!important;transform:none!important}}
+
+[hidden]{display:none!important}
+.user-badge{font-size:12px;color:var(--dim);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 22px}
+.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-tools button{border:1px solid var(--line);background:rgba(168,85,247,.13);color:var(--bone);padding:7px 12px;border-radius:9px;cursor:pointer;font:600 13px Figtree,Cairo,sans-serif}
+.admin-tools .danger{border-color:#9f334b;color:#fecaca}
+.detail{max-width:1100px;margin:0 auto;padding:55px 24px 90px;position:relative;z-index:2}
+.detail-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);gap:32px;align-items:center;margin:30px 0 48px}
+.detail-cover{width:100%;max-height:390px;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.detail h1{font:900 clamp(30px,6vw,58px)/1.1 var(--disp);overflow-wrap:anywhere}
+.detail-copy{color:var(--dim);white-space:pre-wrap}
+.back{margin-bottom:8px}
+.comments{border-top:1px solid var(--line);padding-top:35px}
+.comments h2{margin-bottom:20px}
+.comment-note,.comment{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 18px;color:var(--dim)}
+#commentForm{display:grid;gap:12px;margin:18px 0 25px}
+#commentForm textarea,.game-form input,.game-form textarea,.game-form select{width:100%;background:#100a20;color:var(--bone);border:1px solid var(--line);border-radius:10px;padding:13px;font:inherit}
+#commentForm textarea{min-height:100px;resize:vertical}
+.comment-list{display:grid;gap:12px;margin-top:20px}
+.comment-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--bone);font-weight:700}
+.comment-date{font-size:12px;color:var(--dim);font-weight:400}
+.comment p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dialog-backdrop{position:fixed;inset:0;background:rgba(4,2,12,.82);z-index:20;display:grid;place-items:center;padding:18px;overflow:auto}
+.dialog{width:min(620px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 25px 80px #0009}
+.dialog h2{margin-bottom:20px}.game-form{display:grid;gap:12px}.game-form label{font-size:13px;color:var(--dim)}.game-form button{justify-self:start}
+.game-form textarea{min-height:85px;resize:vertical}.dialog-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:820px){nav{align-items:flex-start;gap:12px;flex-wrap:wrap}nav .l{flex-wrap:wrap;gap:10px}.detail-hero{grid-template-columns:1fr}.user-badge{max-width:110px}}
+
+</style>
+</head>
+<body>
+<div class="spot" id="spot"></div><div class="orb o1"></div><div class="orb o2"></div>
+
+<nav>
+  <b>KILNADER</b>
+  <div class="l"><button class="lang" id="authBtn" type="button">Sign in with Google</button><span id="userBadge" class="user-badge" hidden></span><a href="#games" data-i="nGames">Games</a><a href="#about" data-i="nAbout">About</a><a href="#contact" data-i="nLinks">Links</a><button class="lang" id="lang" type="button" aria-label="Language"></button></div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div>
+      <h1>Kilnader <span>Games</span></h1>
+      <p data-i="tag">Indie games that are unique, fun and sometimes weird. Made one strange idea at a time.</p>
+      <div class="btns">
+        <a class="btn main" href="#games" data-i="play">Play the games</a>
+        <a class="btn" href="https://www.youtube.com/@Kilnader" target="_blank" rel="noopener" data-i="yt">Watch on YouTube</a>
+      </div>
+    </div>
+    <div class="deco" aria-hidden="true"><i class="hp"></i><i class="ring"></i><i class="sq"></i><i class="tri"></i></div>
+  </header>
+
+  <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+  <section id="games">
+    <h2 class="rv" data-i="hGames">Games</h2>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section id="about">
+    <h2 class="rv" data-i="hAbout">About</h2>
+    <div class="about">
+      <div class="rv">
+        <p data-i="a1">I'm an indie game developer who loves creating unique, fun, and sometimes weird gaming experiences.</p>
+        <p data-i="a2">Here you'll find my games, experiments, and crazy ideas brought to life. I enjoy exploring different genres, trying new mechanics, and making games that leave an impression.</p>
+      </div>
+      <ul class="facts rv">
+        <li><span data-i="f1">Engines</span><small data-i="f1v">Godot 4 and Unity</small></li>
+        <li><span data-i="f2">Videos</span><small data-i="f2v">Game development tutorials on YouTube</small></li>
+        <li><span data-i="f3">Style</span><small data-i="f3v">Unique, fun, sometimes weird</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="rv" data-i="thanks">Thanks for playing! 💜</h2>
+    <p class="rv" data-i="cp">New games and devlogs land on itch.io and YouTube first.</p>
+    <div class="btns rv">
+      <a class="btn main" href="https://kilnader.itch.io" target="_blank" rel="noopener" data-i="itch">Open itch.io page</a>
+      <a class="btn" href="https://www.youtube.com/@Kilnader" target="_blank" rel="noopener" data-i="ytc">YouTube channel</a>
+    </div>
+  </section>
+  <section id="gameDetail" class="detail" hidden aria-live="polite">
+    <button class="btn back" id="backGames" type="button">← Back to games</button>
+    <div id="detailContent"></div>
+    <div class="comments"><h2 id="commentsHeading">Community comments</h2>
+      <div id="commentLogin" class="comment-note">Sign in with Google to join the discussion.</div>
+      <form id="commentForm" hidden><textarea id="commentText" maxlength="1200" required placeholder="Share your thoughts about this game..."></textarea><button class="btn main" type="submit">Post comment</button></form>
+      <div id="commentList" class="comment-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr">2026</span> Kilnader Games</footer>
+
+<script src="games.js"></script>
+<script>
+var T={
+en:{nGames:"Games",nAbout:"About",nLinks:"Links",tag:"Indie games that are unique, fun and sometimes weird. Made one strange idea at a time.",play:"Play the games",yt:"Watch on YouTube",hGames:"Games",hAbout:"About",a1:"I'm an indie game developer who loves creating unique, fun, and sometimes weird gaming experiences.",a2:"Here you'll find my games, experiments, and crazy ideas brought to life. I enjoy exploring different genres, trying new mechanics, and making games that leave an impression.",f1:"Engines",f1v:"Godot 4 and Unity",f2:"Videos",f2v:"Game development tutorials on YouTube",f3:"Style",f3v:"Unique, fun, sometimes weird",thanks:"Thanks for playing! 💜",cp:"New games and devlogs land on itch.io and YouTube first.",itch:"Open itch.io page",ytc:"YouTube channel",view:"View on itch.io",rm:"Remove",sure:"Sure? Click again",soon:"New games are on the way.",none:"No games yet. Add your first one.",add:"+ Add game",title:"Add a game",name:"Game name",dEn:"Description (English)",dAr:"Description (Arabic)",genre:"Genre",pick:"Choose a genre",plats:"Platforms",link:"itch.io link",cov:"Cover image (optional)",save:"Add game",saving:"Saving...",cancel:"Cancel",eName:"Enter the game name.",eUrl:"The link must start with https://",eOwner:"Only the page owner can change the games.",eFail:"Could not save: ",eUp:"Cover upload failed: ",mq:["INDIE GAMES","WEIRD IDEAS","NEW MECHANICS","GODOT 4","UNITY","MADE WITH LOVE"],other:"AR"},
+ar:{nGames:"الألعاب",nAbout:"عني",nLinks:"روابط",tag:"ألعاب مستقلة مميزة وممتعة وغريبة أحيانًا. تُصنع بفكرة جنونية تلو الأخرى.",play:"العب الآن",yt:"شاهد على يوتيوب",hGames:"الألعاب",hAbout:"عن المطوّر",a1:"أنا مطوّر ألعاب مستقل أحب صناعة تجارب لعب مميزة وممتعة وغريبة أحيانًا.",a2:"هنا ستجد ألعابي وتجاربي وأفكاري المجنونة بعد أن تحولت إلى واقع. أحب استكشاف أنواع مختلفة، وتجربة آليات جديدة، وصناعة ألعاب تترك أثرًا.",f1:"المحركات",f1v:"جودوت 4 ويونيتي",f2:"الفيديوهات",f2v:"شروحات تطوير الألعاب على يوتيوب",f3:"الأسلوب",f3v:"مميز وممتع وغريب أحيانًا",thanks:"شكرًا لأنك لعبت! 💜",cp:"الألعاب والفيديوهات الجديدة تنزل على itch.io ويوتيوب أولًا.",itch:"افتح صفحة itch.io",ytc:"قناة يوتيوب",view:"افتح على itch.io",rm:"حذف",sure:"متأكد؟ اضغط تاني",soon:"ألعاب جديدة قادمة قريبًا.",none:"لا توجد ألعاب بعد. أضف أول لعبة.",add:"+ إضافة لعبة",title:"إضافة لعبة",name:"اسم اللعبة",dEn:"الوصف (إنجليزي)",dAr:"الوصف (عربي)",genre:"النوع",pick:"اختر النوع",plats:"المنصات",link:"رابط itch.io",cov:"صورة الغلاف (اختياري)",save:"إضافة اللعبة",saving:"جارٍ الحفظ...",cancel:"إلغاء",eName:"اكتب اسم اللعبة.",eUrl:"الرابط لازم يبدأ بـ https://",eOwner:"صاحب الصفحة فقط يقدر يعدّل الألعاب.",eFail:"تعذّر الحفظ: ",eUp:"فشل رفع الغلاف: ",mq:["ألعاب مستقلة","أفكار غريبة","آليات جديدة","GODOT 4","UNITY","صُنعت بحب"],other:"EN"}};
+var GN=["action","adventure","puzzle","horror","platformer","racing","shooter","simulation","strategy","rpg","sports","other"];
+var GL={en:["Action","Adventure","Puzzle","Horror","Platformer","Racing","Shooter","Simulation","Strategy","RPG","Sports","Other"],ar:["أكشن","مغامرة","ألغاز","رعب","منصات","سباق","تصويب","محاكاة","استراتيجية","لعب أدوار","رياضة","أخرى"]};
+var PL=["Windows","Android","Web","macOS","Linux","iOS"];
+var DATA=window.GAMES||[];
+var grid=document.getElementById("grid"),empty=document.getElementById("empty");
+var isAdmin=false,assetsApi=null,artifactApi=null,lang="en";
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function t(k){return T[lang][k]}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function safeUrl(u){return typeof u==="string"&&u.indexOf("https://")===0?u:"#"}
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+function watch(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){io.observe(e)})}
+
+function cover(x){
+  var cv=mk("div","cover");
+  if(x.img&&x.img.indexOf("images/")===0){var im=document.createElement("img");im.src=x.img;im.alt=x.name;im.loading="lazy";cv.append(im)}
+  else{var h=0;for(var i=0;i<x.name.length;i++)h=(h*31+x.name.charCodeAt(i))%360;
+    var ph=mk("div","ph",(x.name.charAt(0)||"?").toUpperCase());
+    ph.style.background="linear-gradient(135deg,hsl("+h+",65%,42%),hsl("+((h+60)%360)+",65%,22%))";cv.append(ph)}
+  return cv;
+}
+
+function render(){
+  grid.textContent="";
+  DATA.forEach(function(x,i){
+    var w=mk("div","cw rv");w.style.transitionDelay=Math.min(i,6)*90+"ms";
+    var a=mk("a","card");a.href=safeUrl(x.url);a.target="_blank";a.rel="noopener";
+    var d=(lang==="ar"?(x.textAr||x.text):(x.text||x.textAr))||"";
+    var p=mk("p",null,d);p.dir="auto";
+    var m=mk("div","meta"),gi=GN.indexOf(x.genre);
+    if(gi>-1)m.append(mk("span","tag",GL[lang][gi]));
+    m.append(mk("span","plat",(x.plat||[]).join(", ")));
+    var tb=mk("div","t");tb.append(mk("h3",null,x.name),p,m,mk("span","cta",t("view")));
+    a.append(cover(x),tb);w.append(a);
+    if(!calm){
+      a.addEventListener("pointermove",function(e){var r=a.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;a.style.transform="perspective(800px) rotateY("+px*9+"deg) rotateX("+(-py*9)+"deg) translateY(-6px)"});
+      a.addEventListener("pointerleave",function(){a.style.transform=""});
+    }
+    grid.append(w);
+  });
+  empty.hidden=DATA.length>0;
+  if(!DATA.length){empty.textContent=t("soon")}
+  watch();
+  window.dispatchEvent(new Event("kg-rendered"));
+}
+window.KG_RENDER=render;
+
+function applyLang(){
+  var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
+  document.getElementById("lang").textContent=t("other");
+  var q=document.getElementById("mq");q.textContent="";
+  var s=t("mq").join("  ✦  ")+"  ✦  ";
+  for(var k=0;k<2;k++)q.append(mk("span",null,s+s));
+  render();
+}
+function setLang(l){lang=l;try{localStorage.setItem("kg-lang",l)}catch(e){}applyLang()}
+
+var sp=document.getElementById("spot");
+addEventListener("pointermove",function(e){sp.style.setProperty("--x",e.clientX+"px");sp.style.setProperty("--y",e.clientY+"px")});
+document.getElementById("yr").textContent=new Date().getFullYear();
+document.getElementById("lang").onclick=function(){setLang(lang==="en"?"ar":"en")};
+try{lang=localStorage.getItem("kg-lang")||((navigator.language||"").indexOf("ar")===0?"ar":"en")}catch(e){}
+applyLang();
+
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDocs, addDoc, setDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const ADMIN_EMAIL = "e4462767@gmail.com";
+const authBtn=document.getElementById("authBtn"), userBadge=document.getElementById("userBadge");
+const detail=document.getElementById("gameDetail"), detailContent=document.getElementById("detailContent");
+const commentForm=document.getElementById("commentForm"), commentLogin=document.getElementById("commentLogin");
+let auth=null,db=null,user=null,admin=false,currentGame=null,gamesCache=[];
+const $=id=>document.getElementById(id);
+const text=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
+const configured= firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE_") && firebaseConfig.projectId && !firebaseConfig.projectId.includes("PASTE_");
+
+function showError(message){alert(message)}
+function makeDialog(title,fields,initial={}){
+ return new Promise(resolve=>{
+  const bg=text("div","dialog-backdrop"),box=text("div","dialog"),h=text("h2",null,title),form=text("form","game-form");
+  box.append(h,form);bg.append(box);document.body.append(bg);
+  const controls={};
+  fields.forEach(f=>{const label=text("label",null,f.label);let el;
+   if(f.type==="textarea"){el=document.createElement("textarea");el.value=initial[f.key]||""}
+   else if(f.type==="select"){el=document.createElement("select");f.options.forEach(o=>{const op=text("option",null,o);op.value=o;el.append(op)});el.value=initial[f.key]||f.options[0]}
+   else{el=document.createElement("input");el.type=f.type||"text";el.value=initial[f.key]||""}
+   el.name=f.key;el.required=!!f.required;label.append(el);form.append(label);controls[f.key]=el;
+  });
+  const actions=text("div","dialog-actions"),save=text("button","btn main","Save"),cancel=text("button","btn","Cancel");save.type="submit";cancel.type="button";actions.append(save,cancel);form.append(actions);
+  const close=value=>{bg.remove();resolve(value)};cancel.onclick=()=>close(null);bg.addEventListener("click",e=>{if(e.target===bg)close(null)});
+  form.onsubmit=e=>{e.preventDefault();const out={};fields.forEach(f=>out[f.key]=controls[f.key].value.trim());close(out)};
+ });
+}
+function showPage(game){
+ currentGame=game;document.querySelectorAll("main>header,main>.mq,main>section:not(#gameDetail)").forEach(e=>e.hidden=true);
+ detail.hidden=false;detailContent.textContent="";const hero=text("div","detail-hero"),copy=text("div");
+ const cover=document.createElement("img");cover.className="detail-cover";cover.alt=game.name||"Game cover";if(game.img)cover.src=game.img;else cover.src="";
+ const h=text("h1",null,game.name||"Untitled game"),desc=text("p","detail-copy",(document.documentElement.lang==="ar"?(game.textAr||game.text):(game.text||game.textAr))||"");
+ const meta=text("div","meta");meta.append(text("span","tag",game.genre||"Game"),text("span","plat",(game.plat||[]).join(", ")));
+ const link=document.createElement("a");link.className="btn main";link.href=game.url||"#";link.target="_blank";link.rel="noopener";link.textContent=document.documentElement.lang==="ar"?"العب اللعبة":"Play the game";
+ copy.append(h,meta,desc,link);hero.append(copy,cover);detailContent.append(hero);
+ if(admin){const tools=text("div","admin-tools"),edit=text("button",null,"Edit game"),remove=text("button","danger","Remove game");edit.onclick=()=>editGame(game);remove.onclick=()=>removeGame(game);tools.append(edit,remove);detailContent.append(tools)}
+ loadComments(game.id);history.replaceState(null,"",`#game=${encodeURIComponent(game.id)}`);window.scrollTo(0,0);
+}
+function showHome(){detail.hidden=true;document.querySelectorAll("main>header,main>.mq,main>section:not(#gameDetail)").forEach(e=>e.hidden=false);currentGame=null;history.replaceState(null,"",location.pathname+location.search);}
+$("backGames").onclick=showHome;
+async function loadComments(gameId){
+ $("commentList").textContent="Loading comments...";
+ try{const q=query(collection(db,"games",gameId,"comments"),orderBy("createdAt","desc"));const snap=await getDocs(q);const list=$("commentList");list.textContent="";
+  if(snap.empty){list.append(text("p","comment-note","No comments yet. Start the conversation."));return}
+  snap.forEach(d=>{const c=d.data(),item=text("article","comment"),head=text("div","comment-head"),name=text("span",null,c.author||"Player"),date=text("span","comment-date",c.createdAt?.toDate?c.createdAt.toDate().toLocaleString():"");head.append(name,date);item.append(head,text("p",null,c.text||""));if(user&&(user.uid===c.uid||admin)){const del=text("button","admin-tools","Delete");del.onclick=async()=>{if(confirm("Delete this comment?")){await deleteDoc(doc(db,"games",gameId,"comments",d.id));loadComments(gameId)}};item.append(del)}list.append(item)});
+ }catch(e){$("commentList").textContent="Could not load comments. Check your Firestore setup."}
+}
+commentForm.onsubmit=async e=>{e.preventDefault();if(!user||!currentGame)return;const field=$("commentText"),value=field.value.trim();if(!value)return;const btn=commentForm.querySelector("button");btn.disabled=true;try{await addDoc(collection(db,"games",currentGame.id,"comments"),{uid:user.uid,author:user.displayName||user.email,text:value,createdAt:serverTimestamp()});field.value="";await loadComments(currentGame.id)}catch(err){showError("Could not post comment. Please try again.")}finally{btn.disabled=false}};
+async function refreshGames(){const snap=await getDocs(collection(db,"games"));gamesCache=snap.docs.map(d=>({id:d.id,...d.data()}));const arr=window.GAMES||[];arr.splice(0,arr.length,...gamesCache);window.GAMES=arr;window.KG_RENDER?.();decorateCards();}
+function decorateCards(){document.querySelectorAll(".card").forEach((card,i)=>{const g=gamesCache[i];if(!g)return;card.href=`#game=${encodeURIComponent(g.id)}`;card.removeAttribute("target");card.onclick=e=>{e.preventDefault();showPage(g)};if(admin&&!card.parentElement.querySelector(".admin-tools")){const tools=text("div","admin-tools"),edit=text("button",null,"Edit"),del=text("button","danger","Remove");edit.onclick=()=>editGame(g);del.onclick=()=>removeGame(g);tools.append(edit,del);card.parentElement.append(tools)}})}
+window.addEventListener("kg-rendered",decorateCards);
+async function addGame(){const data=await makeDialog("Add a game",[{key:"name",label:"Game name",required:true},{key:"text",label:"Description (English)",type:"textarea"},{key:"textAr",label:"Description (Arabic)",type:"textarea"},{key:"genre",label:"Genre",type:"select",options:["action","adventure","puzzle","horror","platformer","racing","shooter","simulation","strategy","rpg","sports","other"]},{key:"plat",label:"Platforms (comma separated)"},{key:"url",label:"itch.io / game link",required:true},{key:"img",label:"Cover path (e.g. images/game.jpg)"}]);if(!data)return;if(!data.url.startsWith("https://")){showError("The game link must start with https://");return}data.plat=data.plat.split(",").map(x=>x.trim()).filter(Boolean);await addDoc(collection(db,"games"),data);await refreshGames()}
+async function editGame(game){const data=await makeDialog("Edit game",[{key:"name",label:"Game name",required:true},{key:"text",label:"Description (English)",type:"textarea"},{key:"textAr",label:"Description (Arabic)",type:"textarea"},{key:"genre",label:"Genre",type:"select",options:["action","adventure","puzzle","horror","platformer","racing","shooter","simulation","strategy","rpg","sports","other"]},{key:"plat",label:"Platforms (comma separated)"},{key:"url",label:"Game link",required:true},{key:"img",label:"Cover path"}],{...game,plat:(game.plat||[]).join(", ")});if(!data)return;if(!data.url.startsWith("https://")){showError("The game link must start with https://");return}data.plat=data.plat.split(",").map(x=>x.trim()).filter(Boolean);await setDoc(doc(db,"games",game.id),data);await refreshGames();if(currentGame?.id===game.id)showPage({...data,id:game.id})}
+async function removeGame(game){if(!confirm(`Remove “${game.name}” and all its comments?`))return;const comments=await getDocs(collection(db,"games",game.id,"comments"));for(const c of comments.docs)await deleteDoc(c.ref);await deleteDoc(doc(db,"games",game.id));await refreshGames();if(currentGame?.id===game.id)showHome()}
+authBtn.onclick=async()=>{if(!auth)return;if(user){await signOut(auth)}else{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){showError("Google sign-in failed: "+e.message)}}};
+if(!configured){authBtn.disabled=true;authBtn.textContent="Firebase setup required";commentLogin.textContent="Google sign-in and comments will be available after Firebase is configured.";$("empty").textContent="Connect Firebase to load and manage games."}
+else{
+ const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+ // Attach the auth listener immediately. A Firestore setup error must not block sign-in UI.
+ onAuthStateChanged(auth,async u=>{
+  user=u;admin=!!u&&u.email===ADMIN_EMAIL&&u.emailVerified;
+  authBtn.textContent=u?"Sign out":"Sign in with Google";
+  userBadge.hidden=!u;userBadge.textContent=u?(u.displayName||u.email):"";
+  commentForm.hidden=!u;commentLogin.hidden=!!u;
+  authBtn.title=admin?"Developer account":u?"Viewer account":"";
+  window.KG_RENDER?.();decorateCards();
+  if(admin&&!$("addGameBtn")){const b=text("button","btn main","+ Add game");b.id="addGameBtn";b.onclick=addGame;document.querySelector("#games h2").after(b)}else if(!admin){$("addGameBtn")?.remove()}
+  try{await refreshGames();if(currentGame){const latest=gamesCache.find(g=>g.id===currentGame.id);if(latest)showPage(latest)}}
+  catch(err){console.error("Firestore load failed:",err);$("empty").textContent="Signed in, but games could not load. Please finish Firestore setup and publish firestore.rules.";}
+ });
+ try{await refreshGames()}catch(err){console.error("Initial Firestore load failed:",err);$("empty").textContent="Firebase sign-in is available. Create Firestore Database and publish firestore.rules to load games."}
+ const hash=location.hash.match(/^#game=(.+)$/);if(hash){const id=decodeURIComponent(hash[1]);const game=gamesCache.find(g=>g.id===id);if(game)showPage(game)}
+}
+</script>
+</body>
+</html>
