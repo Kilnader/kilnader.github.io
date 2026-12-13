@@ -1,7 +1,7 @@
 import { initCommon, S, onAuthChange, onLang, applyLang, mk, safeUrl, imgOk, ytId, watch, toast, avatar, authError } from "./common.js";
 import { t, getLang, genreLabel } from "./i18n.js";
 import { configured, signInGoogle } from "./firebase.js";
-import { getGame, getShots, listComments, addComment, deleteComment, deleteGame } from "./data.js";
+import { getGame, getShots, listComments, addComment, deleteComment, setLike, setHeart, deleteGame } from "./data.js";
 import { openEditor } from "./admin.js";
 
 const id = new URLSearchParams(location.search).get("g") || "";
@@ -45,6 +45,84 @@ function lightbox(i) {
   ov.append(img, x, pv, nx); document.body.append(ov); show();
 }
 
+let replyFor = null, replyDraft = "";
+const likeSet = (c) => new Set(Array.isArray(c.likedBy) ? c.likedBy : []);
+const errMsg = (e) => (e && e.code === "permission-denied" ? "permission denied" : ((e && e.message) || "?"));
+
+async function submitComment(text, parentId, btn, idle) {
+  text = text.trim(); if (!text) return false;
+  if (!S.user.displayName) { toast(t("eNoName")); return false; }
+  btn.disabled = true; btn.textContent = t("posting");
+  try { await addComment(id, S.user, text, parentId); await loadComments(); return true; }
+  catch (e) { console.error(e); toast(t("eComment") + errMsg(e)); btn.disabled = false; btn.textContent = idle; return false; }
+}
+async function onLike(c) {
+  if (!S.user) { toast(t("needAct")); return; }
+  const before = likeSet(c), had = before.has(S.user.uid);
+  c.likedBy = had ? [...before].filter((u) => u !== S.user.uid) : [...before, S.user.uid];
+  renderComments();
+  try { await setLike(id, c.id, S.user.uid, !had); }
+  catch (e) { console.error(e); c.likedBy = [...before]; renderComments(); toast(t("eSave") + errMsg(e)); }
+}
+async function onHeart(c) {
+  const prev = !!c.adminHeart; c.adminHeart = !prev; renderComments();
+  try { await setHeart(id, c.id, !prev); }
+  catch (e) { console.error(e); c.adminHeart = prev; renderComments(); toast(t("eSave") + errMsg(e)); }
+}
+function actBtn(cls, txt, title) { const b = mk("button", "act" + (cls ? " " + cls : ""), txt); b.type = "button"; if (title) b.title = title; return b; }
+
+function commentNode(c, top, kids) {
+  const isReply = !!c.parentId;
+  const row = mk("div", isReply ? "cm rp" : "cm"), body = mk("div", "b");
+  const when = c.createdAt && c.createdAt.toDate ? c.createdAt.toDate().toLocaleString(getLang() === "ar" ? "ar-EG" : "en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
+  const head = mk("div"); head.append(mk("span", "n", c.name || "?"), mk("span", "d", when));
+  body.append(head, mk("p", null, c.text || ""));
+
+  const acts = mk("div", "acts");
+  const n = likeSet(c).size, liked = !!S.user && likeSet(c).has(S.user.uid);
+  const lk = actBtn(liked ? "on" : "", (liked ? "♥ " : "♡ ") + (n || ""), t("like")); lk.setAttribute("aria-pressed", String(liked)); lk.onclick = () => onLike(c);
+  acts.append(lk);
+  if (S.user) {
+    const rb = actBtn("", t("reply"));
+    rb.onclick = () => { replyFor = replyFor === c.id ? null : c.id; replyDraft = isReply && replyFor ? "@" + (c.name || "") + " " : ""; renderComments(); };
+    acts.append(rb);
+  }
+  if (S.admin) { const h = actBtn("hrt" + (c.adminHeart ? " on" : ""), "❤ " + (c.adminHeart ? t("unheart") : t("heart"))); h.onclick = () => onHeart(c); acts.append(h); }
+  else if (c.adminHeart) acts.append(mk("span", "act hrt on static", "❤ " + t("lovedBy")));
+  if (S.user && (S.user.uid === c.uid || S.admin)) {
+    const d = mk("button", "lnk", t("del")); d.type = "button";
+    d.onclick = async () => {
+      if (!d.dataset.s) { d.dataset.s = "1"; d.textContent = t("sure"); return; }
+      try {
+        const kidsToDelete = S.admin && !isReply ? (kids || []) : [];
+        await Promise.all([deleteComment(id, c.id), ...kidsToDelete.map((k) => deleteComment(id, k.id))]);
+        await loadComments();
+      } catch (e) { toast(errMsg(e)); }
+    };
+    acts.append(d);
+  }
+  body.append(acts);
+
+  if (S.user && replyFor === c.id) {
+    const f = mk("div", "rform"), ta = document.createElement("textarea");
+    ta.maxLength = 500; ta.placeholder = t("replyPh"); ta.value = replyDraft; ta.dir = "auto";
+    ta.oninput = () => { replyDraft = ta.value; };
+    const r = mk("div", "row"), cc = mk("button", "btn sm", t("cCancel")), pb = mk("button", "btn main sm", t("post"));
+    cc.type = pb.type = "button";
+    cc.onclick = () => { replyFor = null; replyDraft = ""; renderComments(); };
+    pb.onclick = async () => { if (await submitComment(ta.value, top.id, pb, t("post"))) { replyFor = null; replyDraft = ""; renderComments(); } };
+    r.append(cc, pb); f.append(ta, r); body.append(f);
+    setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 0);
+  }
+  if (!isReply && kids && kids.length) {
+    const rs = mk("div", "rps");
+    kids.forEach((k) => rs.append(commentNode(k, c, null)));
+    body.append(rs);
+  }
+  row.append(avatar(c.photo, c.name), body);
+  return row;
+}
+
 function renderComments() {
   const box = document.getElementById("cbox"); if (!box) return;
   box.textContent = "";
@@ -54,13 +132,7 @@ function renderComments() {
     ta.oninput = () => { draft = ta.value; cnt.textContent = ta.value.length + "/500"; };
     const row = mk("div", "row"), cnt = mk("span", null, ta.value.length + "/500");
     const b = mk("button", "btn main sm", t("post")); b.type = "button";
-    b.onclick = async () => {
-      const text = ta.value.trim(); if (!text) return;
-      if (!S.user.displayName) { toast(t("eNoName")); return; }
-      b.disabled = true; b.textContent = t("posting");
-      try { await addComment(id, S.user, text); draft = ""; await loadComments(); }
-      catch (e) { console.error(e); toast(t("eComment") + (e && e.code === "permission-denied" ? "permission denied" : ((e && e.message) || "?"))); b.disabled = false; b.textContent = t("post"); }
-    };
+    b.onclick = async () => { if (await submitComment(ta.value, null, b, t("post"))) draft = ""; };
     row.append(cnt, b); top.append(ta, row);
   } else {
     top.append(mk("p", null, t("needSignIn")));
@@ -70,22 +142,11 @@ function renderComments() {
   }
   box.append(top);
   const list = mk("div", "cl");
-  if (!comments.length) list.append(mk("p", null, t("noComments"))); list.lastChild && (list.lastChild.style.color = "var(--dim)");
-  comments.forEach((c) => {
-    const row = mk("div", "cm"), body = mk("div", "b");
-    const when = c.createdAt && c.createdAt.toDate ? c.createdAt.toDate().toLocaleString(getLang() === "ar" ? "ar-EG" : "en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
-    const head = mk("div"); head.append(mk("span", "n", c.name || "?"), mk("span", "d", when));
-    body.append(head, mk("p", null, c.text || ""));
-    if (S.user && (S.user.uid === c.uid || S.admin)) {
-      const d = mk("button", "lnk", t("del")); d.type = "button";
-      d.onclick = async () => {
-        if (!d.dataset.s) { d.dataset.s = "1"; d.textContent = t("sure"); return; }
-        try { await deleteComment(id, c.id); await loadComments(); } catch (e) { toast((e && e.message) || "?"); }
-      };
-      body.append(d);
-    }
-    row.append(avatar(c.photo, c.name), body); list.append(row);
-  });
+  const tops = comments.filter((c) => !c.parentId);
+  const kidsOf = {};
+  comments.filter((c) => c.parentId).reverse().forEach((c) => { (kidsOf[c.parentId] = kidsOf[c.parentId] || []).push(c); });
+  if (!tops.length) { const p = mk("p", null, t("noComments")); p.style.color = "var(--dim)"; list.append(p); }
+  tops.forEach((c) => list.append(commentNode(c, c, kidsOf[c.id] || [])));
   box.append(list);
 }
 async function loadComments() {
