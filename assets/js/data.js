@@ -1,4 +1,4 @@
-import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "./firebase.js";
+import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, query, orderBy, limit, serverTimestamp } from "./firebase.js";
 
 export async function listGames() {
   const s = await getDocs(query(collection(db, "games"), orderBy("createdAt", "desc")));
@@ -39,14 +39,18 @@ export async function deleteGame(id) {
   await deleteDoc(doc(db, "games", id));
 }
 export async function listComments(gid) {
-  const s = await getDocs(query(collection(db, "games", gid, "comments"), orderBy("createdAt", "desc"), limit(100)));
+  const s = await getDocs(query(collection(db, "games", gid, "comments"), orderBy("createdAt", "desc"), limit(300)));
   return s.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
-export function addComment(gid, user, text) {
-  return addDoc(collection(db, "games", gid, "comments"), {
-    uid: user.uid, name: user.displayName || "", photo: user.photoURL || "", text, createdAt: serverTimestamp()
-  });
+export function addComment(gid, user, text, parentId) {
+  const data = { uid: user.uid, name: user.displayName || "", photo: user.photoURL || "", text, likedBy: [], createdAt: serverTimestamp() };
+  if (parentId) data.parentId = parentId;
+  return addDoc(collection(db, "games", gid, "comments"), data);
 }
+export const setLike = (gid, cid, uid, on) =>
+  updateDoc(doc(db, "games", gid, "comments", cid), { likedBy: on ? arrayUnion(uid) : arrayRemove(uid) });
+export const setHeart = (gid, cid, on) =>
+  updateDoc(doc(db, "games", gid, "comments", cid), { adminHeart: !!on });
 export const deleteComment = (gid, cid) => deleteDoc(doc(db, "games", gid, "comments", cid));
 
 export function compressImage(file, maxW, q) {
