@@ -25,7 +25,7 @@ en: {
  eTrailer:"Enter a valid YouTube link or leave it empty.",eSave:"Could not save: ",eImg:"Could not read that image.",eMax:"You can add up to 8 screenshots.",
  back:"← All games",playItch:"Play on itch.io",hTrailer:"Trailer",hShots:"Screenshots",hAboutG:"About this game",hComments:"Comments",
  needSignIn:"Sign in with Google to leave a comment.",write:"Write a comment...",post:"Post",posting:"Posting...",
- noComments:"No comments yet. Be the first!",eComment:"Could not post the comment: ",eNoName:"Your Google account has no display name.",
+ noComments:"No comments yet. Be the first!",like:"Like",reply:"Reply",replyPh:"Write a reply...",cCancel:"Cancel",needAct:"Sign in with Google first.",lovedBy:"Loved by Kilnader",heart:"Heart",unheart:"Remove heart",eSave:"Could not save: ",eComment:"Could not post the comment: ",eNoName:"Your Google account has no display name.",
  notFound:"Game not found.",eAuth:"Sign-in failed: ",eDomain:"This domain is not authorized in Firebase Authentication.",close:"Close",
  delOk:"Deleted."
 },
@@ -48,7 +48,7 @@ ar: {
  eTrailer:"اكتب رابط يوتيوب صحيح أو اتركه فارغًا.",eSave:"تعذّر الحفظ: ",eImg:"تعذّرت قراءة الصورة.",eMax:"يمكنك إضافة 8 لقطات شاشة كحد أقصى.",
  back:"→ كل الألعاب",playItch:"العب على itch.io",hTrailer:"الإعلان",hShots:"لقطات الشاشة",hAboutG:"عن اللعبة",hComments:"التعليقات",
  needSignIn:"سجّل الدخول بجوجل لتكتب تعليقًا.",write:"اكتب تعليقًا...",post:"نشر",posting:"جارٍ النشر...",
- noComments:"لا توجد تعليقات بعد. كن أول من يعلّق!",eComment:"تعذّر نشر التعليق: ",eNoName:"حساب جوجل بتاعك ملوش اسم معروض.",
+ noComments:"لا توجد تعليقات بعد. كن أول من يعلّق!",like:"إعجاب",reply:"رد",replyPh:"اكتب ردًا...",cCancel:"إلغاء",needAct:"سجّل الدخول بجوجل أولًا.",lovedBy:"أعجب Kilnader",heart:"قلب",unheart:"شيل القلب",eSave:"تعذّر الحفظ: ",eComment:"تعذّر نشر التعليق: ",eNoName:"حساب جوجل بتاعك ملوش اسم معروض.",
  notFound:"اللعبة غير موجودة.",eAuth:"فشل تسجيل الدخول: ",eDomain:"هذا الدومين غير مصرّح به في Firebase Authentication.",close:"إغلاق",
  delOk:"تم الحذف."
 }};
