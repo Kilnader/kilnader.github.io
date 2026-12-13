@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "e4462767@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    function validLike(oldL, newL) {
+      return newL is list
+        && newL.toSet().difference(oldL.toSet()).hasOnly([request.auth.uid])
+        && oldL.toSet().difference(newL.toSet()).hasOnly([request.auth.uid]);
+    }
+
+    match /games/{gameId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+
+      match /shots/{shotId} {
+        allow read: if true;
+        allow write: if isAdmin();
+      }
+
+      match /comments/{commentId} {
+        allow read: if true;
+
+        // Anyone signed in can comment or reply (replies are one level deep, under a top-level comment)
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'text', 'createdAt', 'parentId', 'likedBy'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.name == request.auth.token.name
+          && request.resource.data.photo is string
+          && request.resource.data.photo.size() <= 600
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.get('likedBy', []) == []
+          && (!('parentId' in request.resource.data)
+              || (request.resource.data.parentId is string
+                  && get(/databases/$(database)/documents/games/$(gameId)/comments/$(request.resource.data.parentId)).data.get('parentId', null) == null));
+
+        // Likes: a user may only add or remove their OWN uid in likedBy. Heart: admin only.
+        allow update: if request.auth != null && (
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedBy'])
+            && validLike(resource.data.get('likedBy', []), request.resource.data.likedBy))
+          ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['adminHeart'])
+            && isAdmin()
+            && request.resource.data.adminHeart is bool)
+        );
+
+        allow delete: if request.auth != null
+          && (resource.data.uid == request.auth.uid || isAdmin());
+      }
+    }
+
+    // Notifications live under the RECIPIENT. Only the recipient can read / mark read / delete.
+    // Anyone signed in can create one for the owner of a comment (not for themselves).
+    match /users/{uid}/notifications/{nid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+
+      allow create: if request.auth != null
+        && request.auth.uid != uid
+        && request.resource.data.keys().hasOnly(['type', 'actorUid', 'actorName', 'actorPhoto', 'gameId', 'gameName', 'commentId', 'snippet', 'createdAt', 'read'])
+        && request.resource.data.type in ['like', 'reply', 'heart']
+        && (request.resource.data.type != 'heart' || isAdmin())
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.actorName == request.auth.token.name
+        && request.resource.data.actorPhoto is string && request.resource.data.actorPhoto.size() <= 600
+        && request.resource.data.gameId is string && request.resource.data.gameId.size() <= 80
+        && request.resource.data.gameName is string && request.resource.data.gameName.size() <= 100
+        && request.resource.data.commentId is string && request.resource.data.commentId.size() <= 60
+        && request.resource.data.snippet is string && request.resource.data.snippet.size() <= 120
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time
+        && get(/databases/$(database)/documents/games/$(request.resource.data.gameId)/comments/$(request.resource.data.commentId)).data.uid == uid;
+
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+    }
+  }
+}
