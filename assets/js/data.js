@@ -86,7 +86,7 @@ export async function saveGame(id, f, add, rm, fop, onProgress) {
 export async function deleteGame(id) {
   const g = await getGame(id);
   if (g && g.file) await deleteChunks(id, g.file);
-  for (const sub of ["shots", "comments", "ratings"]) {
+  for (const sub of ["shots", "comments", "ratings", "dls"]) {
     const s = await getDocs(collection(db, "games", id, sub));
     for (const d of s.docs) await deleteDoc(d.ref);
   }
@@ -156,5 +156,15 @@ export function saveNews(id, f) {
     : addDoc(collection(db, "news"), { ...f, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
 }
 export const deleteNews = (id) => deleteDoc(doc(db, "news", id));
-export const countDownload = (gid) => updateDoc(doc(db, "games", gid), { downloads: increment(1) });
+// One count per account per game: the marker doc games/{gid}/dls/{uid} is created in the same transaction as the +1.
+export function countDownload(gid, uid) {
+  const gr = doc(db, "games", gid), dr = doc(db, "games", gid, "dls", uid);
+  return runTransaction(db, async (tx) => {
+    if ((await tx.get(dr)).exists()) return null;
+    const g = await tx.get(gr); if (!g.exists()) return null;
+    const n = (g.data().downloads || 0) + 1;
+    tx.set(dr, { uid, at: serverTimestamp() }); tx.update(gr, { downloads: n });
+    return n;
+  });
+}
 export const editComment = (gid, cid, text) => updateDoc(doc(db, "games", gid, "comments", cid), { text, edited: true });

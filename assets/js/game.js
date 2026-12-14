@@ -13,8 +13,8 @@ const pick = (g, a, b) => (getLang() === "ar" ? (g[a] || g[b]) : (g[b] || g[a]))
 
 const fmtSize = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB");
 function countOnce(g) {
-  if (Date.now() - (g._dl || 0) < 8000) return; g._dl = Date.now();
-  countDownload(g.id).then(() => { g.downloads = (g.downloads || 0) + 1; document.querySelectorAll(".dls").forEach((e) => { e.textContent = "⬇ " + g.downloads; }); }).catch((e) => console.error(e));
+  if (!S.user || g._dl) return; g._dl = 1;   // signed-in accounts only; the server also allows one count per account
+  countDownload(g.id, S.user.uid).then((n) => { if (n) { g.downloads = n; document.querySelectorAll(".dls").forEach((e) => { e.textContent = "⬇ " + n; }); } }).catch((e) => console.error(e));
 }
 function shareRow(g) {
   const url = location.origin + location.pathname + "?g=" + encodeURIComponent(id), txt = g.name + " | Kilnader";

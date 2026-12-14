@@ -26,16 +26,18 @@ service cloud.firestore {
           : (request.resource.data.ratingSum == oldSum - get(rp).data.value + getAfter(rp).data.value && request.resource.data.ratingCount == oldCnt));
     }
 
-    // Download counter: anyone may add exactly +1 to "downloads"
-    function dlInc() {
+    // Download counter: +1 allowed only together with creating the caller's own marker doc (so once per account).
+    function dlAgg(gameId) {
+      let dp = /databases/$(database)/documents/games/$(gameId)/dls/$(request.auth.uid);
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloads'])
+        && !exists(dp) && existsAfter(dp)
         && request.resource.data.downloads == resource.data.get('downloads', 0) + 1;
     }
 
     match /games/{gameId} {
       allow read: if true;
       allow create, delete: if isAdmin();
-      allow update: if isAdmin() || dlInc() || (request.auth != null && ratingAgg(gameId));
+      allow update: if isAdmin() || (request.auth != null && (dlAgg(gameId) || ratingAgg(gameId)));
 
       // One rating per user (doc id = uid). Only the owner (or admin) can read it.
       match /ratings/{uid} {
@@ -58,6 +60,16 @@ service cloud.firestore {
       match /chunks/{chunkId} {
         allow read: if true;
         allow write: if isAdmin();
+      }
+
+      // علامة تحميل واحدة لكل حساب (id = uid): بتمنع العدّ أكتر من مرة
+      match /dls/{uid} {
+        allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['uid', 'at'])
+          && request.resource.data.uid == uid
+          && request.resource.data.at == request.time;
+        allow delete: if isAdmin();
       }
 
       match /comments/{commentId} {
